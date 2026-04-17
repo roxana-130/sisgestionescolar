@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "detailLevel": "All",
+  "tablePositions": [
+    {
+      "name": "configuraciones",
+      "schemaName": "public",
+      "x": 1.7371519297423923,
+      "y": -52.764008506804835
+    },
+    {
+      "name": "gestiones",
+      "schemaName": "public",
+      "x": 347.99702078931267,
+      "y": 88.57438167192953
+    },
+    {
+      "name": "periodos",
+      "schemaName": "public",
+      "x": 356.32712729602247,
+      "y": 219.06576090026965
+    },
+    {
+      "name": "niveles",
+      "schemaName": "public",
+      "x": 366.18409157164825,
+      "y": 399.8880854329116
+    },
+    {
+      "name": "grados",
+      "schemaName": "public",
+      "x": 41.86342876694344,
+      "y": 331.14198831898835
+    },
+    {
+      "name": "turnos",
+      "schemaName": "public",
+      "x": 347.99702078931267,
+      "y": -30.701962508340756
+    }
+  ],
+  "tableGroupCollapseStates": [],
+  "stickyNoteLayouts": [],
+  "referencePaths": []
+}
