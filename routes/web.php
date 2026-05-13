@@ -1,17 +1,52 @@
 <?php
-
+//ESTE ES EL WEB MODIFICADO
 use Illuminate\Support\Facades\Route;
+//para google
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Facades\Socialite;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/login-google', function () {
+    return Socialite::driver('google')->stateless()->redirect();
+})->name('login.google');
+
+Route::get('/google-callback', function () {
+    $user = Socialite::driver('google')->stateless()->user();
+    $userExists = User::where('external_id', $user->id)->where('external_auth', 'google')->first();
+    if ($userExists){
+        Auth::login($userExists);
+    } else {
+        $userEmailExists = User::where('email', $user->email)->first();
+        if ($userEmailExists) {
+            $userEmailExists->update([
+                'external_id' => $user->id,
+                'external_auth' => 'google',
+                'avatar' => $user->avatar,
+            ]);
+            Auth::login($userEmailExists);
+        } else {
+            $userNew = User::create([
+                'name' => $user->name,
+                'email' => $user->email,
+                'avatar' => $user->avatar,
+                'external_id' => $user->id,
+                'external_auth'=> 'google',
+            ]);
+            Auth::login($userNew);
+        }
+    }
+    return redirect('/login');
+});
+//fin
 
 Auth::routes(['register' => false]);
 
 Route::get('/home', [App\Http\Controllers\AdminController::class, 'index'])->name('admin.index.home')->middleware('auth');
 Route::get('/admin', [App\Http\Controllers\AdminController::class, 'index'])->name('idmin.index')->middleware('auth');
-
 
 //rutas para la configuaracion del sistema
 Route::get('/admin/configuracion', [App\Http\Controllers\ConfiguracionController::class, 'index'])->name('admin.configuracion.index')->middleware('auth');

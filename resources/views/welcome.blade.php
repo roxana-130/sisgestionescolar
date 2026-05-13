@@ -24,18 +24,20 @@
             @if (Route::has('login'))
                 <nav class="flex items-center justify-end gap-4">
                     @auth
-                        <a
-                            href="{{ url('/dashboard') }}"
+                        <a href="{{ url('/login') }}"
                             class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal"
-                        >
-                            Dashboard
+                        >Iniciar sesión
                         </a>
                     @else
-                        <a
-                            href="{{ route('login') }}"
+                        <a href="{{ route('login') }}"
                             class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                        >
-                            Log in
+                        > Iniciar sesión
+                        </a>
+
+                        <!--para iniciar sesión con google-->
+                        <a href="{{ route('login.google') }}"
+                        class="inline-block px-5 py-1.5 bg-red-600 text-red border border-red-600 hover:bg-red-700 hover:border-red-700 rounded-sm text-sm leading-normal">
+                        Iniciar con Google
                         </a>
 
                         @if (Route::has('register'))

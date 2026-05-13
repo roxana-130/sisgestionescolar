@@ -17,8 +17,6 @@
 
                 <div class="card-tools">
                   <a href="{{ url('/admin/turnos/create')}}" class="btn btn-primary">Crear nuevo turno</a>
-
-
                     
                 </div>
                 <!-- /.card-tools -->
@@ -42,7 +40,8 @@
             <td>
                 <div class="row d-flex justify-content-center">
 
-                    <a href="{{ url('/admin/turnos/'.$turno->id.'/edit')}}" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt">Editar</i></a>
+                    <a href="{{ url('/admin/turnos/'.$turno->id.'/edit')}}" class="btn btn-success btn-sm">
+                        <i class="fas fa-pencil-alt">Editar</i></a>
                 <form action="{{ url('/admin/turnos/'.$turno->id)}}" method="post" id="miFormulario{{$turno->id}}">
                     @csrf
                     @method('DELETE')

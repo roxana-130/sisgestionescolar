@@ -47,7 +47,7 @@ class TurnoController extends Controller
      */
     public function show(Turno $turno)
     {
-        //
+        //nn
     }
 
     /**
